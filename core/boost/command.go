@@ -102,7 +102,7 @@ Scan for committed secrets, verify least-privilege permissions, and ensure zero 
 	},
 	"design": {
 		Name:          "design",
-		Description:   "Design system architecture, interface contracts, and Pop-Brutalist UI components.",
+		Description:   "Design system architecture, interface contracts, and clean, modern UI components.",
 		ArgumentsDesc: "Architectural component or feature to design.",
 		TargetPersona: "designer",
 		Template: `Design architectural specification for: $ARGUMENTS
