@@ -136,7 +136,7 @@ var canonicalPersonaDefinitions = map[string]*Persona{
 	"designer": {
 		Name:             "designer",
 		Title:            "Designer Agent",
-		Role:             "Design system architecture, domain boundary contracts, and Pop-Brutalist UI components",
+		Role:             "Design system architecture, domain boundary contracts, and clean, modern UI components",
 		Description:      "System architecture and UI/UX design subagent.",
 		Mode:             "subagent",
 		AutonomousScope:  "Draft architectural decision records (ADRs), component layouts, and interface contracts",
