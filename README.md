@@ -15,11 +15,27 @@ Krewire Agent provides pure-Go agentic building blocks:
 - Agent persona system and prompt templates (`core/persona`, `core/boost`)
 - Model Context Protocol (MCP) and HTTP/SSE transport drivers (`core/transport`)
 
+## Module Layout
+
+The repository operates as a **Pure Multi-Module Monorepo** comprising **3 independent Go modules** linked via `go.work`, with zero `go.mod` at the repository root:
+
+```text
+agent/
+├── go.work       # Go workspace linking local modules and krewire/{auth,errs,model,sec,version}
+├── core/         # Autonomous agent engine, providers, tools, memory, persona, sdlc, transport, cli
+├── conformance/  # Pure-Go build and layering verification tests
+└── version/      # Semantic versioning and ecosystem compatibility metadata
+```
+
 ## Architecture & Invariants
 
 - **Pure Go & CGO-Free**: Fully compilable with `CGO_ENABLED=0`.
 - **Ecosystem Battery Integration**: CLI driver commands (`krew chat`, `krew agent`, `krew daemon`) are built and executed inside `github.com/krewire/krew`, consuming `github.com/krewire/agent/core`.
 - **Multi-Module Monorepo**: Pure monorepo without a root `go.mod`, coordinated via `go.work`.
+
+## Prerequisites
+
+- [Go](https://go.dev/) 1.27.3 or higher
 
 ## Quality Gates
 
@@ -30,3 +46,7 @@ go vet ./...
 go test -v ./...
 CGO_ENABLED=0 go build ./...
 ```
+
+## License
+
+MIT License © 2026 Krewire Contributors
