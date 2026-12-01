@@ -1,7 +1,0 @@
-project:
-  name: "agent"
-  version: "0.1.0"
-  description: "Autonomous AI agent engine, multi-provider LLM integrations, and SDLC governance runtime"
-
-build:
-  output: "bin"
