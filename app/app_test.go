@@ -1,4 +1,4 @@
-package main
+package app
 
 import (
 	"bytes"
@@ -10,29 +10,27 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/krewire/agent/internal/engine"
-	"github.com/krewire/agent/internal/store"
+	"github.com/krewire/agent/app/modules/assistant"
 	"go.krewire.com/ai/providers"
 )
 
-func newTestServer(t *testing.T) http.Handler {
+func newTestHandler(t *testing.T) http.Handler {
 	t.Helper()
-	st, err := store.Open(context.Background(), filepath.Join(t.TempDir(), "agent.db"))
+	ctx := context.Background()
+	fw, err := New(ctx, Options{
+		DBPath: filepath.Join(t.TempDir(), "agent.db"),
+		WebDir: filepath.Join("..", "web"),
+		Engine: assistant.NewWithProvider(providers.NewMock("Business & Coding guidance ready."), "mock-1"),
+	})
 	if err != nil {
-		t.Fatalf("open store: %v", err)
+		t.Fatalf("new app: %v", err)
 	}
-	t.Cleanup(func() { _ = st.Close() })
-
-	eng := engine.NewWithProvider(providers.NewMock("Business & Coding guidance ready."), "mock-1")
-	srv, err := NewServer(st, eng, filepath.Join("..", "..", "web"))
-	if err != nil {
-		t.Fatalf("new server: %v", err)
-	}
-	return srv.Routes()
+	t.Cleanup(func() { _ = fw.Shutdown(context.Background()) })
+	return fw.Router()
 }
 
 func TestHealthAndHomeSSR(t *testing.T) {
-	h := newTestServer(t)
+	h := newTestHandler(t)
 
 	req := httptest.NewRequest(http.MethodGet, "/healthz", nil)
 	rec := httptest.NewRecorder()
@@ -50,7 +48,7 @@ func TestHealthAndHomeSSR(t *testing.T) {
 }
 
 func TestChatPersistsSessionAndReturnsReply(t *testing.T) {
-	h := newTestServer(t)
+	h := newTestHandler(t)
 
 	payload := []byte(`{"mode":"business","prompt":"Draft a Q3 SaaS retention KPI plan"}`)
 	req := httptest.NewRequest(http.MethodPost, "/api/agent/chat", bytes.NewReader(payload))

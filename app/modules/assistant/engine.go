@@ -1,6 +1,6 @@
 // Package engine coordinates Krewire Agent's Business & Coding Assistant runs
 // by composing go.krewire.com/ai/agent, go.krewire.com/ai/providers, and memory.
-package engine
+package assistant
 
 import (
 	"context"
@@ -8,7 +8,6 @@ import (
 	"os"
 	"strings"
 
-	"github.com/krewire/agent/internal/personas"
 	"go.krewire.com/ai/agent"
 	"go.krewire.com/ai/core"
 	"go.krewire.com/ai/memory"
@@ -105,7 +104,7 @@ func (e *Engine) Run(ctx context.Context, req ChatRequest) (*ChatResponse, error
 		return nil, fmt.Errorf("engine: prompt is required")
 	}
 
-	p := personas.Resolve(req.Mode)
+	p := Resolve(req.Mode)
 	mem := memory.NewTokenBuffer(p.Instructions)
 	for _, h := range req.History {
 		switch strings.ToLower(strings.TrimSpace(h.Role)) {

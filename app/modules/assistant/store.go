@@ -1,6 +1,6 @@
 // Package store manages isolated SQLite persistence for Krewire Agent sessions and messages
 // using go.krewire.com/data/orm and go.krewire.com/data/sqlite.
-package store
+package assistant
 
 import (
 	"context"
@@ -35,8 +35,8 @@ type Store struct {
 	db *orm.DB
 }
 
-// Open initializes the isolated SQLite ORM store at dbPath and runs schema migrations.
-func Open(ctx context.Context, dbPath string) (*Store, error) {
+// OpenStore initializes the isolated SQLite ORM store at dbPath and runs schema migrations.
+func OpenStore(ctx context.Context, dbPath string) (*Store, error) {
 	if dbPath != ":memory:" {
 		if err := os.MkdirAll(filepath.Dir(dbPath), 0o755); err != nil {
 			return nil, fmt.Errorf("store: mkdir %s: %w", filepath.Dir(dbPath), err)

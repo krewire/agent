@@ -1,5 +1,5 @@
 // Package personas defines Krewire Agent's specialized Business & Coding Assistant personas.
-package personas
+package assistant
 
 import (
 	"strings"
