@@ -1,0 +1,74 @@
+{{define "content"}}
+<section class="kui-space-y-6">
+  <div class="kui-border kui-rounded-lg kui-p-6">
+    <h1 class="kui-text-2xl kui-font-bold">Krewire Agent</h1>
+    <p class="kui-text-sm kui-opacity-80 kui-mt-1">
+      Dual-mode Business &amp; Coding Assistant built on Krewire Framework (<code>go.krewire.com/ai/*</code>) with isolated SQLite ORM persistence.
+    </p>
+
+    <form id="agent-chat-form" class="kui-space-y-4 kui-mt-6">
+      <div>
+        <label for="mode" class="kui-block kui-text-sm kui-font-medium">Assistant Mode</label>
+        <select id="mode" name="mode" class="kui-border kui-rounded kui-px-3 kui-py-2 kui-w-full kui-mt-1">
+          <option value="hybrid">Hybrid — Business &amp; Engineering Strategist</option>
+          <option value="business">Business — KPI, GTM, SOP &amp; Executive Memos</option>
+          <option value="coding">Coding — Architecture, Refactoring &amp; Go/TS Engineering</option>
+        </select>
+      </div>
+      <div>
+        <label for="prompt" class="krew-label kui-block kui-text-sm kui-font-medium">Prompt</label>
+        <textarea id="prompt" name="prompt" rows="4" required placeholder="Ask for a GTM plan, KPI breakdown, or Krewire Go/TS code review..." class="kui-border kui-rounded kui-px-3 kui-py-2 kui-w-full kui-mt-1"></textarea>
+      </div>
+      <button type="submit" class="kui-border kui-rounded kui-px-4 kui-py-2 kui-font-medium">Run Assistant</button>
+    </form>
+
+    <div id="agent-reply" class="kui-mt-6 kui-border kui-rounded kui-p-4 kui-text-sm" style="display:none;"></div>
+  </div>
+
+  <div class="kui-border kui-rounded-lg kui-p-6">
+    <h2 class="kui-text-lg kui-font-semibold">Recent Sessions ({{len .Sessions}})</h2>
+    {{if .Sessions}}
+    <ul class="kui-mt-3 kui-space-y-2 kui-text-sm">
+      {{range .Sessions}}
+      <li class="kui-border kui-rounded kui-p-3">
+        <strong>{{.Title}}</strong>
+        <span class="kui-opacity-70"> · mode: {{.Mode}} · {{.CreatedAt}}</span>
+      </li>
+      {{end}}
+    </ul>
+    {{else}}
+    <p class="kui-text-sm kui-opacity-70 kui-mt-2">No sessions recorded yet. Send a prompt above to start.</p>
+    {{end}}
+  </div>
+</section>
+
+<script>
+(function() {
+  var form = document.getElementById('agent-chat-form');
+  var replyBox = document.getElementById('agent-reply');
+  if (!form || !replyBox) return;
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    var mode = document.getElementById('mode').value;
+    var prompt = document.getElementById('prompt').value;
+    replyBox.style.display = 'block';
+    replyBox.textContent = 'Thinking...';
+    try {
+      var res = await fetch('/api/agent/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({mode: mode, prompt: prompt})
+      });
+      var data = await res.json();
+      if (!res.ok) {
+        replyBox.textContent = 'Error: ' + (data.error || res.statusText);
+        return;
+      }
+      replyBox.textContent = '[' + data.persona + ' via ' + data.provider + '] ' + data.reply;
+    } catch (err) {
+      replyBox.textContent = 'Request failed: ' + err.message;
+    }
+  });
+})();
+</script>
+{{end}}

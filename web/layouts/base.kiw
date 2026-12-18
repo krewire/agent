@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{.Title}} — Krewire Agent</title>
+  <link rel="stylesheet" href="/assets/krewire.css" />
+</head>
+<body class="kui-bg kui-text kui-antialiased">
+  <header class="kui-border-b kui-px-6 kui-py-4">
+    <div class="kui-max-w-5xl kui-mx-auto kui-flex kui-items-center kui-justify-between">
+      <div class="kui-flex kui-items-center kui-gap-3">
+        <strong>Krewire Agent</strong>
+        <span class="kui-text-sm kui-opacity-70">Business &amp; Coding Assistant</span>
+      </div>
+      <nav class="kui-flex kui-items-center kui-gap-4 kui-text-sm">
+        <a href="/">Assistant</a>
+        <a href="/api/agent/personas" target="_blank">Personas API</a>
+        <a href="/healthz" target="_blank">Health</a>
+      </nav>
+    </div>
+  </header>
+  <main class="kui-max-w-5xl kui-mx-auto kui-px-6 kui-py-8">
+    {{template "content" .}}
+  </main>
+</body>
+</html>
